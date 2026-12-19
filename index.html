@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<!-- نسختي - الإصدار 2 - 2026-12-18 -->
+<!-- نسختي - الإصدار 4 (شاشة طابعة + 3 لغات + عدّاد زيارات خاص) - 2026-12-20 -->
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; font-src 'none'; media-src 'none'; frame-src 'none'; object-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://script.google.com https://script.googleusercontent.com; font-src 'none'; media-src 'none'; frame-src 'none'; object-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'" />
   <meta name="referrer" content="no-referrer" />
   <script>
     /* حظر الكاميرا والمايك والموقع: أي طلب يُرفض فوراً */
@@ -22,7 +22,215 @@
       });
     })();
   </script>
+  <script>
+(function () {
+  'use strict';
+  /* ===== إعدادات يضبطها صاحب الموقع ===== */
+  // رابط تطبيق الويب من Google Apps Script (انظر ملف خطوات تفعيل الإحصائيات). اتركه فارغاً = لا يُرسل شيء.
+  var ANALYTICS_URL = 'https://script.google.com/macros/s/AKfycbyATUD8376HT5mH35hN8jw4IStrfrLc9o4zEo5HVV5MRDjzwFbocFZdHy7MFsUhFjhp/exec';
+
+  var DICT = {"هذه الأداة تحتاج تفعيل JavaScript في المتصفح حتى تعمل.": ["ئەم ئامرازە پێویستی بە چالاککردنی JavaScript هەیە لە وێبگەڕەکەت تا کار بکات.", "This tool needs JavaScript enabled in your browser to work."], "نسختي": ["کۆپیەکەم", "Nuskhati"], "نسختي | استنساخ البطاقة الوطنية بوجهين": ["کۆپیەکەم | کۆپیکردنی کارتی نیشتمانی بە دوو ڕوو", "Nuskhati | Copy your national ID, both sides"], "استنساخ البطاقة الوطنية بوجهين على ورقة A4": ["کۆپیکردنی کارتی نیشتمانی بە دوو ڕوو لەسەر وەرەقەی A4", "Copy your national ID card, both sides, on one A4 sheet"], "تبديل الوضع الليلي": ["گۆڕینی دۆخی شەو", "Toggle dark mode"], "الوضع الليلي": ["دۆخی شەو", "Dark mode"], "صورك لا تغادر جهازك — معالجة محلية 100%": ["وێنەکانت ئامێرەکەت بەجێناهێڵن — 100% لەناو ئامێرەکەتدا پرۆسێس دەکرێن", "Your photos never leave your device — 100% local processing"], "خصوصية 100%": ["نهێنیپارێزی 100%", "100% private"], "اجمع وجه وظهر البطاقة الوطنية بورقة وحدة خلال ثوانٍ": ["ڕووی پێشەوە و دواوەی کارتی نیشتمانی لەسەر یەک وەرەقە کۆبکەرەوە لە چەند چرکەیەکدا", "Put both sides of your national ID on a single sheet in seconds"], "ارفع صورتين من موبايلك أو جرّب ببطاقة تجريبية فوراً — تطلع جاهزة للطباعة أو للرفع PDF بمواقع التقديم.": ["دوو وێنە لە مۆبایلەکەتەوە باربکە یان یەکسەر بە کارتێکی تاقیکاری تاقی بکەرەوە — ئامادە دەبێت بۆ چاپکردن یان بارکردنی وەک PDF لە ماڵپەڕەکانی پێشکەشکردن.", "Upload two photos from your phone, or try a sample card right away — it comes out ready to print or to upload as a PDF on application sites."], "جرّب ببطاقة تجريبية": ["بە کارتێکی تاقیکاری تاقی بکەرەوە", "Try a sample card"], "مسح الكل": ["سڕینەوەی هەموو", "Clear all"], "ارفع صور المستمسكات": ["وێنەی بەڵگەنامەکان باربکە", "Upload your documents"], "البطاقة الوطنية فقط": ["تەنها کارتی نیشتمانی", "National ID only"], "الوطنية + بطاقة السكن": ["نیشتمانی + کارتی نیشتەجێبوون", "National ID + residence card"], "البطاقة الوطنية الموحدة": ["کارتی نیشتمانیی یەکگرتوو", "Unified national ID card"], "الوجه الأمامي": ["ڕووی پێشەوە", "Front side"], "اضغط أو اسحب الصورة هنا": ["کلیک بکە یان وێنەکە ڕایبکێشە بۆ ئێرە", "Click or drag the photo here"], "معاينة الوجه الأمامي": ["پێشبینینی ڕووی پێشەوە", "Front side preview"], "قص الحواف": ["بڕینی لێوارەکان", "Crop edges"], "تدوير": ["سووڕاندن", "Rotate"], "حذف": ["سڕینەوە", "Delete"], "الوجه الخلفي": ["ڕووی دواوە", "Back side"], "معاينة الوجه الخلفي": ["پێشبینینی ڕووی دواوە", "Back side preview"], "بطاقة السكن (الوجهان)": ["کارتی نیشتەجێبوون (هەردوو ڕوو)", "Residence card (both sides)"], "السكن — الوجه الأمامي": ["نیشتەجێبوون — ڕووی پێشەوە", "Residence — front"], "معاينة بطاقة السكن الأمامية": ["پێشبینینی ڕووی پێشەوەی کارتی نیشتەجێبوون", "Residence card front preview"], "السكن — الوجه الخلفي": ["نیشتەجێبوون — ڕووی دواوە", "Residence — back"], "معاينة بطاقة السكن الخلفية": ["پێشبینینی ڕووی دواوەی کارتی نیشتەجێبوون", "Residence card back preview"], "إضافة بطاقة وطنية لشخص آخر": ["زیادکردنی کارتی نیشتمانیی کەسێکی تر", "Add another person's national ID"], "لكل شخص وجه وظهر، وتترتب كل البطاقات تلقائياً على نفس ورقة A4": ["بۆ هەر کەسێک ڕووی پێشەوە و دواوە، هەموو کارتەکانیش خۆکارانە لەسەر هەمان وەرەقەی A4 ڕیز دەکرێن", "Each person gets a front and a back, and all cards are arranged automatically on the same A4 sheet"], "تنظيم الورقة وفلتر الاستنساخ": ["ڕێکخستنی وەرەقە و فلتەری کۆپیکردن", "Sheet layout and copy filter"], "ترتيب البطاقة على ورقة A4": ["ڕیزکردنی کارت لەسەر وەرەقەی A4", "Card arrangement on the A4 sheet"], "عمودي (وجه+ظهر)": ["ستوونی (ڕوو + پشت)", "Vertical (front + back)"], "أفقي متجاور": ["ئاسۆیی، لەتەنیشت یەک", "Side by side"], "نسختين بالورقة": ["دوو کۆپی لەسەر وەرەقە", "Two copies per sheet"], "مكان البطاقة على ورقة A4": ["شوێنی کارت لەسەر وەرەقەی A4", "Card position on the A4 sheet"], "تثبيت تلقائي • أو اسحبها يدوياً": ["جێگیرکردنی خۆکار • یان بە دەست ڕایبکێشە", "Auto-placed • or drag it manually"], "موضع يدوي مخصّص (اضغط مربعاً للترتيب)": ["شوێنی دەستیی تایبەت (کلیک لە چوارگۆشەیەک بکە بۆ ڕیزکردن)", "Custom manual position (click a square to arrange)"], "فوق يمين": ["سەرەوە ڕاست", "Top right"], "فوق وسط": ["سەرەوە ناوەڕاست", "Top center"], "فوق يسار": ["سەرەوە چەپ", "Top left"], "وسط يمين": ["ناوەڕاست ڕاست", "Middle right"], "المنتصف": ["ناوەڕاست", "Center"], "وسط يسار": ["ناوەڕاست چەپ", "Middle left"], "تحت يمين": ["خوارەوە ڕاست", "Bottom right"], "تحت وسط": ["خوارەوە ناوەڕاست", "Bottom center"], "تحت يسار": ["خوارەوە چەپ", "Bottom left"], "شكل الاستنساخ": ["شێوازی کۆپیکردن", "Copy style"], "أبيض وأسود حاد": ["ڕەش و سپیی تیژ", "Sharp black & white"], "ملوّن محسّن": ["ڕەنگاوڕەنگی باشکراو", "Enhanced color"], "أصلي": ["ڕەسەن", "Original"], "الإضاءة": ["ڕووناکی", "Brightness"], "التباين": ["جیاوازیی ڕەنگ", "Contrast"], "توضيح النص وحدة الصورة (مضاد للتغبيش)": ["ڕوونکردنەوەی نووسین و تیژیی وێنە (دژی لێڵی)", "Text clarity and image sharpness (anti-blur)"], "توضيح ذكي للكتابة والصورة الشخصية": ["ڕوونکردنەوەی زیرەک بۆ نووسین و وێنەی کەسی", "Smart enhancement for text and portrait photo"], "يفتح الظلال الغامقة ويقوّي تباين الحروف الباهتة لتطلع واضحة بالطباعة": ["سێبەرە تاریکەکان ڕوون دەکاتەوە و جیاوازیی پیتە کاڵەکان بەهێز دەکات تا لە چاپدا ڕوون دەربکەون", "Lifts dark shadows and strengthens faint letters so they print clearly"], "حجم البطاقة بالورقة": ["قەبارەی کارت لەسەر وەرەقە", "Card size on the sheet"], "100% يطابق القياس الحقيقي للبطاقة الوطنية (85.6 × 54 مم)": ["100% لەگەڵ قەبارەی ڕاستەقینەی کارتی نیشتمانی یەکدەگرێتەوە (85.6 × 54 ملم)", "100% matches the real national ID size (85.6 × 54 mm)"], "إضافة إطار رفيع حول كل بطاقة": ["زیادکردنی چوارچێوەیەکی باریک بە دەوری هەر کارتێک", "Add a thin border around each card"], "إظهار تسمية (الوجه الأمامي / الخلفي)": ["پیشاندانی ناونیشان (ڕووی پێشەوە / دواوە)", "Show a label (front / back)"], "علامة مائية للحماية": ["نیشانەی ئاوی بۆ پاراستن", "Protective watermark"], "النص الذي يظهر بشكل شفاف على النسخة": ["ئەو نووسینەی بە شێوەی ڕوون لەسەر کۆپییەکە دەردەکەوێت", "Text shown transparently over the copy"], "لغرض التقديم الرسمي فقط — 2026": ["تەنها بۆ مەبەستی پێشکەشکردنی فەرمی — 2026", "For official submission only — 2026"], "وضوح العلامة المائية": ["ڕوونیی نیشانەی ئاو", "Watermark opacity"], "تحمي نسختك من الاستخدام لأي غرض غير الغرض اللي سلمتها إله.": ["کۆپییەکەت دەپارێزێت لەوەی بۆ هیچ مەبەستێکی تر بەکاربهێنرێت جگە لەو مەبەستەی بۆی دەدەیت.", "Protects your copy from being used for any purpose other than the one you hand it over for."], "معاينة ورقة A4 للطباعة": ["پێشبینینی وەرەقەی A4 بۆ چاپکردن", "A4 print preview"], "تحميل PDF": ["داگرتنی PDF", "Download PDF"], "جودة ملف PDF": ["کوالیتیی فایلی PDF", "PDF quality"], "PDF خفيف (JPEG)": ["PDFی سووک (JPEG)", "Light PDF (JPEG)"], "PDF أعلى جودة (PNG)": ["PDFی بەرزترین کوالیتی (PNG)", "Highest-quality PDF (PNG)"], "صورة PNG": ["وێنەی PNG", "PNG image"], "طباعة": ["چاپکردن", "Print"], "اضغط على أي بطاقة لتحديدها، اسحبها للتحريك أو اسحب الزوايا للتكبير والتصغير": ["کلیک لەسەر هەر کارتێک بکە بۆ دیاریکردنی، ڕایبکێشە بۆ جووڵاندن یان گۆشەکان ڕابکێشە بۆ گەورە و بچووککردنەوە", "Click any card to select it, drag it to move, or drag the corners to resize"], "🔗 تطابق الحجم: مفعّل": ["🔗 یەکسانیی قەبارە: چالاک", "🔗 Matched size: on"], "🔓 تطابق الحجم: حر": ["🔓 یەکسانیی قەبارە: ئازاد", "🔓 Matched size: free"], "توحيد حجم الكل": ["یەکخستنی قەبارەی هەموو", "Unify all sizes"], "إظهار التسميات": ["پیشاندانی ناونیشانەکان", "Show labels"], "إخفاء التسميات": ["شاردنەوەی ناونیشانەکان", "Hide labels"], "إعادة ترتيب": ["دووبارە ڕیزکردن", "Rearrange"], "كل عمليات الدمج والقص وتحويل الـ PDF تتم مباشرة في متصفحك ولا يتم إرسال أو حفظ أي صورة على أي خادم.": ["هەموو کردارەکانی یەکخستن و بڕین و گۆڕین بۆ PDF ڕاستەوخۆ لە وێبگەڕەکەتدا ئەنجام دەدرێن و هیچ وێنەیەک ناناردرێت و لەسەر هیچ سێرڤەرێک هەڵناگیرێت.", "All merging, cropping and PDF conversion happens directly in your browser; no image is sent to or stored on any server."], "قص البطاقة وتعديل الزوايا": ["بڕینی کارت و ڕێکخستنی گۆشەکان", "Crop card and adjust corners"], "تأكد من تطابق الدوائر الأربع على زوايا البطاقة ثم اضغط «قص وحفظ»": ["دڵنیابە لەوەی چوار بازنەکە لەسەر گۆشەکانی کارتەکەن، پاشان کلیک لە «بڕین و هەڵگرتن» بکە", "Make sure the four circles sit on the card corners, then press \"Crop & save\""], "إغلاق نافذة القص": ["داخستنی پەنجەرەی بڕین", "Close crop window"], "قص تلقائي ذكي": ["بڕینی خۆکاریی زیرەک", "Smart auto-crop"], "كامل الصورة": ["هەموو وێنەکە", "Full image"], "إلغاء": ["هەڵوەشاندنەوە", "Cancel"], "قص وحفظ": ["بڕین و هەڵگرتن", "Crop & save"], "مم": ["ملم", "mm"], "بطاقة السكن — أمامي": ["کارتی نیشتەجێبوون — پێشەوە", "Residence card — front"], "بطاقة السكن — خلفي": ["کارتی نیشتەجێبوون — دواوە", "Residence card — back"], "البطاقة الوطنية — أمامي": ["کارتی نیشتمانی — پێشەوە", "National ID — front"], "البطاقة الوطنية — خلفي": ["کارتی نیشتمانی — دواوە", "National ID — back"], "الوجه الأمامي — نسخة 1": ["ڕووی پێشەوە — کۆپی 1", "Front side — copy 1"], "الوجه الخلفي — نسخة 1": ["ڕووی دواوە — کۆپی 1", "Back side — copy 1"], "الوجه الأمامي — نسخة 2": ["ڕووی پێشەوە — کۆپی 2", "Front side — copy 2"], "الوجه الخلفي — نسخة 2": ["ڕووی دواوە — کۆپی 2", "Back side — copy 2"], "ارفع الصورة من لوحة التحكم": ["وێنەکە لە تەختەی کۆنترۆڵەوە باربکە", "Upload the photo from the control panel"], "ملفات PDF غير مدعومة هنا — صوّر البطاقة أو احفظها كصورة JPG/PNG": ["فایلی PDF لێرە پشتگیری ناکرێت — کارتەکە وێنە بگرە یان وەک وێنەی JPG/PNG هەڵیبگرە", "PDF files are not supported here — take a photo of the card or save it as a JPG/PNG image"], "الرجاء اختيار ملف صورة صحيح (JPG أو PNG)": ["تکایە فایلێکی وێنەی دروست هەڵبژێرە (JPG یان PNG)", "Please choose a valid image file (JPG or PNG)"], "متصفحك لا يقرأ صيغة HEIC — حوّلها إلى JPG (إعدادات الكاميرا ← التنسيقات ← الأكثر توافقاً) أو جرّب Safari": ["وێبگەڕەکەت فۆرماتی HEIC ناخوێنێتەوە — بیگۆڕە بۆ JPG (ڕێکخستنەکانی کامێرا ← فۆرماتەکان ← گونجاوترین) یان Safari تاقی بکەرەوە", "Your browser cannot read HEIC — convert it to JPG (Camera settings → Formats → Most Compatible) or try Safari"], "تعذر قراءة الصورة، جرّب صورة أخرى": ["نەتوانرا وێنەکە بخوێنرێتەوە، وێنەیەکی تر تاقی بکەرەوە", "Could not read the image, try another one"], "رفع الوجه الأمامي للبطاقة الوطنية": ["بارکردنی ڕووی پێشەوەی کارتی نیشتمانی", "Upload the front of the national ID"], "رفع الوجه الخلفي للبطاقة الوطنية": ["بارکردنی ڕووی دواوەی کارتی نیشتمانی", "Upload the back of the national ID"], "رفع الوجه الأمامي لبطاقة السكن": ["بارکردنی ڕووی پێشەوەی کارتی نیشتەجێبوون", "Upload the front of the residence card"], "رفع الوجه الخلفي لبطاقة السكن": ["بارکردنی ڕووی دواوەی کارتی نیشتەجێبوون", "Upload the back of the residence card"], "رفع صورة البطاقة": ["بارکردنی وێنەی کارت", "Upload card photo"], "وضع المستمسكات الكاملة: الوطنية + بطاقة السكن": ["دۆخی بەڵگەنامە تەواوەکان: نیشتمانی + کارتی نیشتەجێبوون", "Full documents mode: national ID + residence card"], "وضع البطاقة الوطنية فقط": ["دۆخی تەنها کارتی نیشتمانی", "National ID only mode"], "تم حذف الصورة": ["وێنەکە سڕایەوە", "Image deleted"], "حذف الشخص": ["سڕینەوەی کەس", "Remove person"], "تم حذف الشخص": ["کەسەکە سڕایەوە", "Person removed"], "تمت إضافة شخص — ارفع وجه وظهر بطاقته": ["کەسێک زیادکرا — ڕووی پێشەوە و دواوەی کارتەکەی باربکە", "Person added — upload the front and back of their card"], "تم تفعيل تطابق حجم كل البطاقات معاً": ["یەکسانیی قەبارەی هەموو کارتەکان چالاک کرا", "Matched size for all cards is on"], "يمكنك الآن تغيير حجم كل بطاقة بشكل مستقل": ["ئێستا دەتوانیت قەبارەی هەر کارتێک بە جیا بگۆڕیت", "You can now resize each card independently"], "تم توحيد حجم كل البطاقات بنفس القياس!": ["قەبارەی هەموو کارتەکان یەکخرا بە هەمان پێوانە!", "All cards now have the same size!"], "تم إعادة ترتيب البطاقات تلقائياً": ["کارتەکان خۆکارانە دووبارە ڕیزکرانەوە", "Cards rearranged automatically"], "تم تفعيل التوضيح الذكي للنص والصورة": ["ڕوونکردنەوەی زیرەکی نووسین و وێنە چالاک کرا", "Smart text and photo enhancement is on"], "تم إيقاف التوضيح الذكي": ["ڕوونکردنەوەی زیرەک ڕاگیرا", "Smart enhancement is off"], "تم تحميل نماذج تجريبية عالية الدقة!": ["نموونەی تاقیکاریی بە ڕوونییەکی بەرز بار کران!", "High-resolution sample cards loaded!"], "تم مسح جميع الصور من الذاكرة": ["هەموو وێنەکان لە بیرگە سڕانەوە", "All images cleared from memory"], "تم حذف الصور من الذاكرة تلقائياً": ["وێنەکان خۆکارانە لە بیرگە سڕانەوە", "Images were automatically cleared from memory"], "تم تحميل الصورة — ستُحذف الصور من الذاكرة بعد دقيقة من عدم التفاعل": ["وێنەکە داگیرا — وێنەکان دوای خولەکێک بێ چالاکی لە بیرگە دەسڕدرێنەوە", "Image downloaded — images will be cleared from memory after a minute of inactivity"], "حدث خطأ أثناء تحميل الصورة": ["هەڵەیەک ڕوویدا لە کاتی داگرتنی وێنەکە", "An error occurred while downloading the image"], "تم تحميل ملف PDF (300 DPI) — ستُحذف الصور من الذاكرة بعد دقيقة من عدم التفاعل": ["فایلی PDF داگیرا (300 DPI) — وێنەکان دوای خولەکێک بێ چالاکی لە بیرگە دەسڕدرێنەوە", "PDF downloaded (300 DPI) — images will be cleared from memory after a minute of inactivity"], "تم الحفظ كصورة PNG لعدم توفر مكتبة PDF حالياً": ["وەک وێنەی PNG هەڵگیرا چونکە کتێبخانەی PDF ئێستا بەردەست نییە", "Saved as a PNG image because the PDF library is unavailable right now"], "تعذر إنشاء ملف PDF، جرّب التحميل كصورة PNG": ["نەتوانرا فایلی PDF دروست بکرێت، وەک وێنەی PNG دایبگرە", "Could not create the PDF, try downloading as a PNG image"], "تم قص البطاقة الوطنية (الأمامي) تلقائياً!": ["کارتی نیشتمانی (پێشەوە) خۆکارانە بڕدرا!", "National ID (front) was cropped automatically!"], "تم قص البطاقة الوطنية (الخلفي) تلقائياً!": ["کارتی نیشتمانی (دواوە) خۆکارانە بڕدرا!", "National ID (back) was cropped automatically!"], "تم قص بطاقة السكن (الأمامي) تلقائياً!": ["کارتی نیشتەجێبوون (پێشەوە) خۆکارانە بڕدرا!", "Residence card (front) was cropped automatically!"], "تم قص بطاقة السكن (الخلفي) تلقائياً!": ["کارتی نیشتەجێبوون (دواوە) خۆکارانە بڕدرا!", "Residence card (back) was cropped automatically!"], "تم قص البطاقة تلقائياً!": ["کارتەکە خۆکارانە بڕدرا!", "Card was cropped automatically!"], "قص البطاقة الوطنية — الوجه الأمامي": ["بڕینی کارتی نیشتمانی — ڕووی پێشەوە", "Crop national ID — front side"], "قص البطاقة الوطنية — الوجه الخلفي": ["بڕینی کارتی نیشتمانی — ڕووی دواوە", "Crop national ID — back side"], "قص بطاقة السكن — الوجه الأمامي": ["بڕینی کارتی نیشتەجێبوون — ڕووی پێشەوە", "Crop residence card — front side"], "قص بطاقة السكن — الوجه الخلفي": ["بڕینی کارتی نیشتەجێبوون — ڕووی دواوە", "Crop residence card — back side"], "تم تحديد حدود البطاقة تلقائياً — عدّل الزوايا إذا احتجت": ["سنووری کارتەکە خۆکارانە دیاریکرا — گۆشەکان ڕێکبخە ئەگەر پێویست بوو", "Card edges detected automatically — adjust the corners if needed"], "جاري القص وتعديل المنظور...": ["بڕین و ڕێکخستنی ڕوانگە بەڕێوەیە...", "Cropping and correcting perspective..."], "تم قص البطاقة وتعديلها بشكل مستقيم وواضح!": ["کارتەکە بڕدرا و ڕاست و ڕوون کرایەوە!", "Card cropped and straightened clearly!"], "تعذر القص، جرّب إعادة ضبط الزوايا": ["نەتوانرا ببڕدرێت، گۆشەکان دووبارە ڕێکبخەرەوە", "Could not crop, try resetting the corners"], "حماية الخصوصية — ارجع للصفحة لإظهار المحتوى": ["پاراستنی نهێنی — بگەڕێوە بۆ پەڕەکە بۆ پیشاندانی ناوەڕۆک", "Privacy protection — return to the page to show the content"], "الدخول": ["چوونەژوورەوە", "Enter"], "اللغة": ["زمان", "Language"], "نحسب عدد الزيارات فقط — بدون أي صور أو بيانات شخصية": ["تەنها ژمارەی سەردانەکان دەژمێرین — بەبێ هیچ وێنەیەک یان زانیاریی کەسی", "We only count visits — no photos or personal data"]};
+  var RULES = [["^الوجهان متطابقان: (\\S+) × (\\S+) مم$", "هەردوو ڕووەکە یەکسانن: $1 × $2 ملم", "Both sides match: $1 × $2 mm"], ["^(\\S+) × (\\S+) مم$", "$1 × $2 ملم", "$1 × $2 mm"], ["^شخص (\\d+) — أمامي$", "کەسی $1 — پێشەوە", "Person $1 — Front"], ["^شخص (\\d+) — خلفي$", "کەسی $1 — دواوە", "Person $1 — Back"], ["^البطاقة الوطنية — شخص (\\d+)$", "کارتی نیشتمانی — کەسی $1", "National ID — Person $1"], ["^الحد الأقصى (\\d+) أشخاص بالورقة الواحدة$", "زۆرترین $1 کەس لەسەر یەک وەرەقە", "Maximum of $1 people per sheet"], ["^دقة الصورة منخفضة \\((\\d+)×(\\d+)\\) — استخدم صورة أوضح لأفضل نتيجة$", "ڕوونیی وێنەکە نزمە ($1×$2) — وێنەیەکی ڕوونتر بەکاربهێنە بۆ باشترین ئەنجام", "Low image resolution ($1×$2) — use a clearer photo for the best result"]];
+  var AR = /[\u0600-\u06FF]/;
+  var LANGS = { ar: { dir: 'rtl', html: 'ar', name: 'العربية', code: 'AR' }, ku: { dir: 'rtl', html: 'ckb', name: 'کوردی', code: 'KU' }, en: { dir: 'ltr', html: 'en', name: 'English', code: 'EN' } };
+  var lang = 'ar';
+  var rules = RULES.map(function (r) { return [new RegExp(r[0]), r[1], r[2]]; });
+
+  function norm(s) { return s.replace(/\s+/g, ' ').trim(); }
+  function tr(src, L) {
+    L = L || lang;
+    if (L === 'ar') return src;
+    var k = norm(src), i = L === 'ku' ? 0 : 1, e = DICT[k];
+    if (e) return e[i];
+    for (var j = 0; j < rules.length; j++) {
+      var m = rules[j][0].exec(k);
+      if (m) return rules[j][i + 1].replace(/\$(\d)/g, function (_, n) { return m[+n]; });
+    }
+    return src;
+  }
+  window.__t = function (s) { return tr(String(s)); };
+
+  /* ===== ترجمة النصوص والخصائص (مع مراقبة العناصر المضافة لاحقاً) ===== */
+  var textRec = new WeakMap(), attrRec = new WeakMap();
+  var ATTRS = ['title', 'aria-label', 'alt', 'placeholder'];
+  function skip(n) { var p = n.parentNode; return !p || (p.closest && p.closest('[data-notr],script,style')); }
+  function doText(n) {
+    if (skip(n)) return;
+    var v = n.nodeValue, r = textRec.get(n), o;
+    if (r && r.v === v) o = r.o;
+    else if (AR.test(v)) o = v;
+    else { textRec.delete(n); return; }
+    var out = tr(o);
+    var res = out === o ? o : (/^\s*/.exec(o)[0] + out + /\s*$/.exec(o)[0]);
+    if (res !== v) n.nodeValue = res;
+    textRec.set(n, { o: o, v: res });
+  }
+  function doAttrs(el) {
+    if (!el.getAttribute || (el.closest && el.closest('[data-notr]'))) return;
+    var rec = attrRec.get(el); if (!rec) { rec = {}; attrRec.set(el, rec); }
+    ATTRS.forEach(function (a) {
+      var v = el.getAttribute(a); if (v == null) return;
+      var r = rec[a], o;
+      if (r && r.v === v) o = r.o; else if (AR.test(v)) o = v; else { delete rec[a]; return; }
+      var out = tr(o);
+      if (out !== v) el.setAttribute(a, out);
+      rec[a] = { o: o, v: out };
+    });
+  }
+  function walk(root) {
+    if (root.nodeType === 3) return doText(root);
+    if (root.nodeType !== 1) return;
+    doAttrs(root);
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, null), n;
+    while ((n = w.nextNode())) { n.nodeType === 3 ? doText(n) : doAttrs(n); }
+  }
+  var observer = new MutationObserver(function (list) {
+    list.forEach(function (m) {
+      if (m.type === 'characterData') doText(m.target);
+      else if (m.type === 'attributes') doAttrs(m.target);
+      else m.addedNodes.forEach(walk);
+    });
+  });
+
+  /* ===== قائمة اللغة ===== */
+  var menus = [];
+  var GLOBE = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20a15 15 0 0 1 0-20z"/></svg>';
+  var CHEV = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+  function buildMenu(host, extra) {
+    if (!host) return;
+    var id = 'lm' + menus.length;
+    host.innerHTML = '<div class="lm ' + (extra || '') + '">' +
+      '<button type="button" class="lm-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="' + id + '" aria-label="اللغة" title="اللغة">' + GLOBE + '<span class="lm-cur" data-notr></span>' + CHEV + '</button>' +
+      '<ul class="lm-list" id="' + id + '" role="listbox" tabindex="-1" hidden>' +
+      Object.keys(LANGS).map(function (k) { return '<li role="option" tabindex="0" data-l="' + k + '" data-notr><span class="lm-code">' + LANGS[k].code + '</span><span>' + LANGS[k].name + '</span></li>'; }).join('') +
+      '</ul></div>';
+    var root = host.firstChild, btn = root.querySelector('.lm-btn'), list = root.querySelector('.lm-list');
+    function close() { list.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
+    function open() { menus.forEach(function (m) { m.close(); }); list.hidden = false; btn.setAttribute('aria-expanded', 'true'); var s = list.querySelector('[aria-selected="true"]'); if (s) s.focus(); }
+    btn.addEventListener('click', function (e) { e.stopPropagation(); list.hidden ? open() : close(); });
+    list.addEventListener('click', function (e) { var li = e.target.closest('li'); if (li) { setLang(li.getAttribute('data-l')); close(); btn.focus(); } });
+    list.addEventListener('keydown', function (e) {
+      var li = e.target.closest && e.target.closest('li'); if (!li) return;
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); li.click(); }
+      else if (e.key === 'ArrowDown' && li.nextElementSibling) { e.preventDefault(); li.nextElementSibling.focus(); }
+      else if (e.key === 'ArrowUp' && li.previousElementSibling) { e.preventDefault(); li.previousElementSibling.focus(); }
+      else if (e.key === 'Escape') { close(); btn.focus(); }
+    });
+    menus.push({ root: root, close: close });
+  }
+  document.addEventListener('click', function () { menus.forEach(function (m) { m.close(); }); });
+  function refreshMenus() {
+    menus.forEach(function (m) {
+      m.root.querySelector('.lm-cur').textContent = LANGS[lang].name;
+      m.root.querySelectorAll('li').forEach(function (li) { li.setAttribute('aria-selected', li.getAttribute('data-l') === lang ? 'true' : 'false'); });
+    });
+  }
+
+  /* ===== تبديل اللغة ===== */
+  var WM_DEFAULT = 'لغرض التقديم الرسمي فقط — 2026';
+  function setLang(l, silent) {
+    if (!LANGS[l]) l = 'ar';
+    var prev = lang; lang = l;
+    var de = document.documentElement;
+    de.setAttribute('lang', LANGS[l].html); de.setAttribute('dir', LANGS[l].dir); de.setAttribute('data-lang', l);
+    try { localStorage.setItem('nuskhati_lang', l); } catch (e) {}
+    // نص العلامة المائية الافتراضي يتبع اللغة (إلا إذا غيّره المستخدم)
+    var wm = document.getElementById('watermarkText');
+    if (wm) {
+      var all = [WM_DEFAULT, tr(WM_DEFAULT, 'ku'), tr(WM_DEFAULT, 'en')];
+      if (all.indexOf(wm.value) > -1 && wm.value !== tr(WM_DEFAULT, l)) { wm.value = tr(WM_DEFAULT, l); wm.dispatchEvent(new Event('input', { bubbles: true })); }
+    }
+    walk(document.body);
+    document.title = tr('نسختي | استنساخ البطاقة الوطنية بوجهين');
+    refreshMenus();
+    if (!silent && prev !== l) window.dispatchEvent(new Event('nuskhati-lang'));
+    intro.onLang(prev !== l);
+  }
+
+  /* ===== الإحصائيات (عدد زيارات فقط — لا صور ولا بيانات شخصية) ===== */
+  function vid() {
+    try {
+      var v = localStorage.getItem('nuskhati_vid');
+      if (!v) { var a = new Uint8Array(8); crypto.getRandomValues(a); v = Array.prototype.map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); localStorage.setItem('nuskhati_vid', v); }
+      return v;
+    } catch (e) { return 'x' + Math.random().toString(36).slice(2, 12); }
+  }
+  function track(ev) {
+    if (!ANALYTICS_URL) return;
+    try {
+      var u = ANALYTICS_URL + (ANALYTICS_URL.indexOf('?') > -1 ? '&' : '?') + 'e=' + ev + '&vid=' + vid() + '&l=' + lang + '&d=' + (/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 'm' : 'd') + '&t=' + Date.now();
+      fetch(u, { mode: 'no-cors', keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer' }).catch(function () {});
+    } catch (e) {}
+  }
+
+  /* ===== شاشة الدخول: طابعة تطبع الاسم ===== */
+  var intro = (function () {
+    var el, typed, btn, timer, state = 'idle', reduce = false;
+    function nameNow() { return tr('نسختي'); }
+    function typeName(instant) {
+      clearTimeout(timer);
+      var full = nameNow(), i = 0;
+      el.classList.remove('done');
+      if (instant) { typed.textContent = full; finish(); return; }
+      typed.textContent = '';
+      state = 'typing';
+      (function step() {
+        i++; typed.textContent = full.slice(0, i);
+        if (i < full.length) timer = setTimeout(step, 170 + Math.random() * 70); else timer = setTimeout(finish, 350);
+      })();
+    }
+    function finish() { state = 'done'; el.classList.add('done'); el.classList.remove('printing'); setTimeout(function () { if (el.isConnected && !el.classList.contains('leaving')) btn.focus({ preventScroll: true }); }, 700); }
+    function start() {
+      reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.documentElement.classList.add('intro-open');
+      if (reduce) { el.classList.add('paper-out'); typeName(true); return; }
+      el.classList.add('printing');
+      setTimeout(function () { el.classList.add('paper-out'); }, 700);
+      timer = setTimeout(function () { typeName(false); }, 2300);
+    }
+    function leave() {
+      if (el.classList.contains('leaving')) return;
+      el.classList.add('leaving');
+      track('enter');
+      document.documentElement.classList.remove('intro-open');
+      setTimeout(function () { el.parentNode && el.parentNode.removeChild(el); intro.el = null; var m = document.querySelector('main'); if (m) { m.setAttribute('tabindex', '-1'); m.focus({ preventScroll: true }); } }, reduce ? 0 : 750);
+    }
+    return {
+      init: function () {
+        el = document.getElementById('intro'); if (!el) return;
+        typed = document.getElementById('inTyped'); btn = document.getElementById('enterBtn');
+        btn.addEventListener('click', leave);
+        buildMenu(document.getElementById('introLang'), 'lm-intro');
+        this.el = el;
+      },
+      start: function () { if (el) start(); },
+      onLang: function (changed) {
+        if (!el || !changed || !el.isConnected) return;
+        if (state === 'idle') return;
+        if (state === 'done') { typed.textContent = nameNow(); } else if (el.classList.contains('paper-out')) { typeName(false); }
+      }
+    };
+  })();
+
+  function boot() {
+    var saved = null; try { saved = localStorage.getItem('nuskhati_lang'); } catch (e) {}
+    intro.init();
+    buildMenu(document.getElementById('hdrLang'), 'lm-hdr');
+    observer.observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+    setLang(LANGS[saved] ? saved : 'ar', true);
+    intro.start();
+    // تسجيل زيارة واحدة لكل جلسة (التحديث لا يُحسب مرة ثانية)
+    var counted = false; try { counted = sessionStorage.getItem('nuskhati_counted') === '1'; sessionStorage.setItem('nuskhati_counted', '1'); } catch (e) {}
+    if (!counted) track('visit');
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="نسختي: ارفع صورتي وجه وظهر البطاقة الوطنية (وبطاقة السكن اختيارياً) واحصل على ورقة A4 جاهزة للطباعة أو PDF. المعالجة تتم داخل متصفحك فقط." />
+  <meta name="theme-color" content="#0f766e" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Crect x='11' y='19' width='42' height='27' rx='4' fill='none' stroke='white' stroke-width='4'/%3E%3Ccircle cx='23' cy='30' r='4' fill='white'/%3E%3Cpath d='M32 29h14M32 37h14' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
   <title>نسختي | استنساخ البطاقة الوطنية بوجهين</title>
   <meta name="claude:search" content="أداة نسختي: ترفع صورتي وجه وظهر البطاقة الوطنية (وبطاقة السكن اختيارياً) وتدمجهما على ورقة A4 جاهزة للطباعة أو التحميل PDF/PNG. فيها قص تلقائي، فلاتر استنساخ أبيض وأسود، وعلامة مائية. تعمل محلياً في المتصفح." />
   <meta property="og:type" content="website" />
@@ -429,7 +637,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
     }
     header.sticky { top: env(safe-area-inset-top, 0px); }
     body {
-      font-family: 'IBM Plex Sans Arabic', 'Tahoma', system-ui, -apple-system, sans-serif;
+      font-family: 'Tahoma', 'Segoe UI', 'Noto Sans Arabic', 'Geeza Pro', system-ui, -apple-system, sans-serif;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
       background-color: #f4f6f9;
@@ -573,9 +781,124 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
     #privacyShield { position: fixed; inset: 0; z-index: 99999; background: #000; display: none; align-items: center; justify-content: center; color: #94a3b8; font-size: 14px; text-align: center; padding: 24px; }
     #privacyShield.on { display: flex; }
     @media print { #privacyShield { display: none !important; } }
+/* ===== اختيار اللغة ===== */
+.lm{position:relative;display:inline-block;font-family:inherit}
+.lm-btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 11px;border-radius:999px;border:1px solid #cbd5e1;background:#f1f5f9;color:#334155;font-size:13px;font-weight:700;cursor:pointer;transition:background .15s}
+.lm-btn:hover{background:#e2e8f0}
+.lm-btn:focus-visible,.in-btn:focus-visible,.lm-list li:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.lm-list{position:absolute;top:calc(100% + 6px);min-width:150px;margin:0;padding:5px;list-style:none;background:#fff;border:1px solid #e2e8f0;border-radius:14px;box-shadow:0 14px 34px -8px rgba(15,23,42,.3);z-index:20}
+.lm-list[hidden]{display:none}
+.lm-list li{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:10px;cursor:pointer;font-size:14px;font-weight:600;color:#0f172a}
+.lm-list li:hover{background:#f0fdfa}
+.lm-list li[aria-selected="true"]{background:#ccfbf1;color:#115e59}
+.lm-code{font-size:10px;font-weight:800;letter-spacing:.06em;color:#0f766e;background:#ecfeff;border:1px solid #99f6e4;border-radius:6px;padding:1px 5px;direction:ltr}
+html[dir=rtl] .lm-hdr .lm-list{left:0;right:auto}
+html[dir=ltr] .lm-hdr .lm-list{right:0;left:auto}
+.lm-intro .lm-list{left:0;right:auto}
+.lm-intro .lm-btn{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28);color:#f0fdfa;backdrop-filter:blur(6px)}
+.lm-intro .lm-btn:hover{background:rgba(255,255,255,.22)}
+html.dark .lm-hdr .lm-btn{background:#1e293b;border-color:#334155;color:#e2e8f0}
+html.dark .lm-list{background:#111a2e;border-color:#243047}
+html.dark .lm-list li{color:#f1f5f9}
+html.dark .lm-list li:hover{background:rgba(15,118,110,.25)}
+html.dark .lm-list li[aria-selected="true"]{background:rgba(15,118,110,.45);color:#99f6e4}
+/* مفتاح التبديل في الاتجاه الإنجليزي */
+html[dir=ltr] .after\:right-\[2px\]:after{right:auto;left:2px}
+html[dir=ltr] .peer-checked\:after\:-translate-x-5:after{transform:translateX(1.25rem)}
+
+/* ===== شاشة الدخول ===== */
+html.intro-open,html.intro-open body{overflow:hidden}
+#intro{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#f0fdfa;
+  background:radial-gradient(1100px 620px at 50% 18%,#115e59 0%,#0f3f44 45%,#0b1220 100%);font-family:'Tahoma','Segoe UI','Noto Sans Arabic','Geeza Pro',system-ui,sans-serif;
+  transition:opacity .6s ease,transform .75s cubic-bezier(.7,0,.3,1)}
+#intro::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.5px);background-size:26px 26px;mask-image:radial-gradient(70% 60% at 50% 40%,#000,transparent);-webkit-mask-image:radial-gradient(70% 60% at 50% 40%,#000,transparent)}
+#intro.leaving{opacity:0;transform:translateY(-6%) scale(1.02);pointer-events:none}
+.in-lang{position:absolute;top:max(14px,env(safe-area-inset-top));left:14px;z-index:5;direction:ltr}
+.in-stage{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:0;width:min(340px,92vw);padding:56px 0 24px}
+.in-printer{position:relative;z-index:3;width:min(300px,82vw);opacity:0;transform:translateY(-14px) scale(.94);animation:inPop .7s .1s cubic-bezier(.2,.9,.3,1.2) forwards;filter:drop-shadow(0 24px 30px rgba(0,0,0,.35))}
+.in-printer svg{display:block;width:100%;height:auto}
+@keyframes inPop{to{opacity:1;transform:none}}
+#intro.printing .in-printer{animation:inPop .7s .1s cubic-bezier(.2,.9,.3,1.2) forwards,inShake .09s .8s 22 alternate ease-in-out}
+@keyframes inShake{from{transform:translateX(-.8px)}to{transform:translateX(.8px) translateY(.4px)}}
+.in-led{fill:#34d399;animation:inLed .5s steps(2) infinite}
+#intro.done .in-led,#intro.leaving .in-led{animation:none}
+@keyframes inLed{50%{fill:#064e3b}}
+.in-slot{position:relative;z-index:1;width:min(214px,60vw);height:240px;margin-top:-6px;overflow:hidden}
+.in-paper{position:absolute;inset:0 0 auto 0;height:236px;background:#fff;color:#0f766e;border-radius:2px 2px 6px 6px;box-shadow:0 12px 26px -6px rgba(0,0,0,.45);
+  transform:translateY(-102%);display:flex;flex-direction:column;align-items:center;padding:26px 16px 14px;gap:16px;
+  background-image:linear-gradient(90deg,transparent 11px,rgba(15,118,110,.18) 11px,rgba(15,118,110,.18) 12px,transparent 12px)}
+#intro.paper-out .in-paper{animation:inFeed 1.6s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes inFeed{0%{transform:translateY(-102%)}14%{transform:translateY(-88%)}22%{transform:translateY(-88%)}46%{transform:translateY(-56%)}54%{transform:translateY(-56%)}80%{transform:translateY(-14%)}88%{transform:translateY(-14%)}100%{transform:translateY(0)}}
+.in-name{min-height:64px;display:flex;align-items:center;justify-content:center;font-size:clamp(40px,12vw,52px);font-weight:800;line-height:1.2;color:#0f766e;letter-spacing:.01em;white-space:nowrap;text-align:center}
+html[data-lang=en] .in-name{font-size:34px;letter-spacing:.02em}
+#inTyped{display:inline-block;min-width:2px}
+.in-caret{display:inline-block;width:3px;height:.9em;margin:0 4px;background:#0f766e;border-radius:2px;animation:inCaret .75s steps(2) infinite}
+#intro.done .in-caret{animation:inCaret 1.1s steps(2) infinite;opacity:.0}
+@keyframes inCaret{50%{opacity:0}}
+.in-lines{width:100%;display:flex;flex-direction:column;gap:7px;align-items:center;opacity:.9}
+.in-lines b{display:block;height:6px;border-radius:3px;background:#e2e8f0}
+.in-lines b:nth-child(1){width:86%}.in-lines b:nth-child(2){width:64%}.in-lines b:nth-child(3){width:74%}
+.in-a4{margin-top:auto;font-size:10px;font-weight:800;letter-spacing:.14em;color:#94a3b8;direction:ltr}
+.in-tag{margin:22px 0 0;font-size:14px;color:#99f6e4;text-align:center;opacity:0;transform:translateY(8px);transition:opacity .6s .1s,transform .6s .1s}
+#intro.done .in-tag{opacity:1;transform:none}
+.in-btn{margin-top:18px;min-width:190px;padding:13px 34px;border:0;border-radius:16px;background:linear-gradient(180deg,#fff,#ccfbf1);color:#0f4f4a;font:inherit;font-size:18px;font-weight:800;cursor:pointer;box-shadow:0 10px 26px -6px rgba(20,184,166,.55),inset 0 -2px 0 rgba(15,118,110,.18);
+  opacity:0;transform:translateY(14px) scale(.96);pointer-events:none;transition:opacity .5s,transform .5s cubic-bezier(.2,.9,.3,1.3),box-shadow .2s}
+#intro.done .in-btn{opacity:1;transform:none;pointer-events:auto;animation:inGlow 2.2s 1s ease-in-out infinite}
+.in-btn:hover{box-shadow:0 14px 32px -6px rgba(45,212,191,.75),inset 0 -2px 0 rgba(15,118,110,.18)}
+.in-btn:active{transform:scale(.97)!important}
+@keyframes inGlow{50%{box-shadow:0 10px 36px 2px rgba(45,212,191,.7),inset 0 -2px 0 rgba(15,118,110,.18)}}
+.in-note{margin:16px 0 0;font-size:11.5px;color:rgba(204,251,241,.7);text-align:center;opacity:0;transition:opacity .6s .4s}
+#intro.done .in-note{opacity:1}
+@media (prefers-reduced-motion:reduce){#intro *{animation:none!important;transition-duration:.01s!important}#intro .in-printer{opacity:1;transform:none}#intro.paper-out .in-paper{transform:none}}
+@media (max-height:560px){.in-stage{padding-top:44px}.in-slot{height:200px}.in-paper{height:196px;padding-top:14px}}
+@media print{#intro,.lm{display:none!important}}
+
+/* أزرار طويلة بالكردي/الإنجليزي: تلتف بدل أن تخرج من البطاقة */
+div:has(> button[data-crop]),div:has(> button[data-xcrop]){flex-wrap:wrap}
+button[data-crop],button[data-rotate],button[data-remove],button[data-xcrop],button[data-xrotate],button[data-xremove]{white-space:nowrap}
+@media (max-width:640px){.lm-hdr .lm-cur{display:none}.lm-hdr .lm-btn{padding:0 9px}}
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
+<!-- شاشة الدخول: طابعة تطبع الاسم -->
+<div id="intro" class="no-print" role="dialog" aria-modal="true" aria-label="نسختي">
+  <div class="in-lang" id="introLang"></div>
+  <div class="in-stage">
+    <div class="in-printer" aria-hidden="true">
+      <svg viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="inBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8fafc"/><stop offset="1" stop-color="#cbd5e1"/></linearGradient>
+          <linearGradient id="inTray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#94a3b8"/><stop offset="1" stop-color="#64748b"/></linearGradient>
+        </defs>
+        <rect x="74" y="14" width="152" height="46" rx="7" fill="url(#inTray)"/>
+        <rect x="86" y="2" width="128" height="44" rx="3" fill="#fff" stroke="#e2e8f0"/>
+        <rect x="98" y="12" width="70" height="4" rx="2" fill="#e2e8f0"/><rect x="98" y="22" width="48" height="4" rx="2" fill="#e2e8f0"/>
+        <rect x="8" y="44" width="284" height="92" rx="20" fill="url(#inBody)"/>
+        <rect x="8" y="44" width="284" height="26" rx="20" fill="#fff" opacity=".55"/>
+        <rect x="8" y="126" width="284" height="10" rx="5" fill="#94a3b8" opacity=".55"/>
+        <rect x="28" y="56" width="74" height="12" rx="6" fill="#0f766e"/>
+        <rect x="34" y="60" width="30" height="4" rx="2" fill="#99f6e4"/>
+        <circle cx="238" cy="62" r="5" class="in-led"/>
+        <circle cx="256" cy="62" r="5" fill="#f59e0b"/>
+        <circle cx="274" cy="62" r="5" fill="#94a3b8"/>
+        <rect x="36" y="112" width="228" height="14" rx="7" fill="#0f172a"/>
+        <rect x="36" y="112" width="228" height="5" rx="2.5" fill="#000" opacity=".5"/>
+      </svg>
+    </div>
+    <div class="in-slot" aria-hidden="true">
+      <div class="in-paper">
+        <div class="in-name" data-notr><span id="inTyped"></span><i class="in-caret"></i></div>
+        <div class="in-lines"><b></b><b></b><b></b></div>
+        <div class="in-a4">A4</div>
+      </div>
+    </div>
+    <p class="in-tag">استنساخ البطاقة الوطنية بوجهين على ورقة A4</p>
+    <button id="enterBtn" type="button" class="in-btn">الدخول</button>
+  </div>
+</div>
+
+<noscript><div style="padding:24px;text-align:center;font-family:Tahoma,sans-serif;background:#fef3c7;color:#78350f">هذه الأداة تحتاج تفعيل JavaScript في المتصفح حتى تعمل.</div></noscript>
 
   <!-- Header -->
   <header class="no-print sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-slate-200">
@@ -591,7 +914,8 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
       </div>
 
       <div class="flex items-center gap-2 shrink-0">
-        <button id="darkModeBtn" type="button" title="الوضع الليلي" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition">
+        <span id="hdrLang"></span>
+        <button id="darkModeBtn" type="button" aria-label="تبديل الوضع الليلي" title="الوضع الليلي" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition">
           <span id="darkModeIcon" class="text-base leading-none">🌙</span>
         </button>
         <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold">
@@ -653,7 +977,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
             <!-- Front Upload -->
             <div class="space-y-2">
               <div id="frontDrop" class="relative rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 hover:border-teal-600 hover:bg-teal-50/40 transition p-4 text-center cursor-pointer min-h-[142px] flex flex-col items-center justify-center gap-2">
-                <input id="frontInput" type="file" accept=".jpg,.jpeg,.png,.webp" class="hidden" />
+                <input id="frontInput" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.heic,.heif" class="hidden" />
                 <div id="frontEmpty" class="flex flex-col items-center gap-1.5">
                   <div class="w-10 h-10 rounded-full bg-teal-100 text-teal-700 flex items-center justify-center">
                     <i data-lucide="image-plus" class="w-5 h-5"></i>
@@ -683,7 +1007,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
             <!-- Back Upload -->
             <div class="space-y-2">
               <div id="backDrop" class="relative rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 hover:border-teal-600 hover:bg-teal-50/40 transition p-4 text-center cursor-pointer min-h-[142px] flex flex-col items-center justify-center gap-2">
-                <input id="backInput" type="file" accept=".jpg,.jpeg,.png,.webp" class="hidden" />
+                <input id="backInput" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.heic,.heif" class="hidden" />
                 <div id="backEmpty" class="flex flex-col items-center gap-1.5">
                   <div class="w-10 h-10 rounded-full bg-teal-100 text-teal-700 flex items-center justify-center">
                     <i data-lucide="image-plus" class="w-5 h-5"></i>
@@ -718,7 +1042,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
               <!-- Residence Front -->
               <div class="space-y-2">
                 <div id="resFrontDrop" class="relative rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 hover:border-teal-600 hover:bg-teal-50/40 transition p-4 text-center cursor-pointer min-h-[142px] flex flex-col items-center justify-center gap-2">
-                  <input id="resFrontInput" type="file" accept=".jpg,.jpeg,.png,.webp" class="hidden" />
+                  <input id="resFrontInput" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.heic,.heif" class="hidden" />
                   <div id="resFrontEmpty" class="flex flex-col items-center gap-1.5">
                     <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center">
                       <i data-lucide="home" class="w-5 h-5"></i>
@@ -748,7 +1072,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
               <!-- Residence Back -->
               <div class="space-y-2">
                 <div id="resBackDrop" class="relative rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 hover:border-teal-600 hover:bg-teal-50/40 transition p-4 text-center cursor-pointer min-h-[142px] flex flex-col items-center justify-center gap-2">
-                  <input id="resBackInput" type="file" accept=".jpg,.jpeg,.png,.webp" class="hidden" />
+                  <input id="resBackInput" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.heic,.heif" class="hidden" />
                   <div id="resBackEmpty" class="flex flex-col items-center gap-1.5">
                     <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center">
                       <i data-lucide="home" class="w-5 h-5"></i>
@@ -942,6 +1266,10 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
               <i data-lucide="file-down" class="w-4 h-4"></i>
               تحميل PDF
             </button>
+            <select id="pdfQuality" aria-label="جودة ملف PDF" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 text-sm font-semibold border border-slate-200">
+              <option value="jpeg">PDF خفيف (JPEG)</option>
+              <option value="png">PDF أعلى جودة (PNG)</option>
+            </select>
             <button id="downloadPngBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition active:scale-[0.98]">
               <i data-lucide="image-down" class="w-4 h-4"></i>
               صورة PNG
@@ -978,14 +1306,14 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
   </main>
 
   <!-- Smart Perspective Crop Modal (4-corner CamScanner style) -->
-  <div id="cropModal" class="no-print hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+  <div id="cropModal" role="dialog" aria-modal="true" aria-labelledby="cropTitle" class="no-print hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
     <div class="w-full max-w-2xl bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[94vh]">
       <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between gap-2 shrink-0">
         <div>
           <h3 id="cropTitle" class="text-base font-extrabold text-slate-900">قص البطاقة وتعديل الزوايا</h3>
           <p class="text-[11px] text-slate-500">تأكد من تطابق الدوائر الأربع على زوايا البطاقة ثم اضغط «قص وحفظ»</p>
         </div>
-        <button id="cropCloseBtn" type="button" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 flex items-center justify-center transition">
+        <button id="cropCloseBtn" type="button" aria-label="إغلاق نافذة القص" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 flex items-center justify-center transition">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -1018,7 +1346,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
   </div>
 
   <!-- Toast Container -->
-  <div id="toast" class="no-print fixed top-4 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 transition-all duration-300 -translate-y-2">
+  <div id="toast" role="status" aria-live="polite" class="no-print fixed top-4 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 transition-all duration-300 -translate-y-2">
     <div id="toastBox" class="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold shadow-lg flex items-center gap-2">
       <span id="toastText"></span>
     </div>
@@ -1307,10 +1635,10 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
         c.fillStyle = '#0f172a';
 
         if (side === 'front') {
-          c.font = "700 30px 'IBM Plex Sans Arabic', Tahoma, sans-serif";
+          c.font = "700 30px Tahoma, 'Noto Sans Arabic', 'Geeza Pro', sans-serif";
           c.fillText('جمهورية العراق — البطاقة الوطنية (نموذج تجريبي)', logicW - 40, 96);
 
-          c.font = "600 20px 'IBM Plex Sans Arabic', Tahoma, sans-serif";
+          c.font = "600 20px Tahoma, 'Noto Sans Arabic', 'Geeza Pro', sans-serif";
           c.fillStyle = '#0f766e';
           c.fillText('REPUBLIC OF IRAQ • SAMPLE CARD', logicW - 40, 130);
 
@@ -1332,24 +1660,24 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
           // Mock fields (clearly fictional placeholder)
           c.textAlign = 'right';
           c.fillStyle = '#64748b';
-          c.font = "600 18px 'IBM Plex Sans Arabic', Tahoma, sans-serif";
+          c.font = "600 18px Tahoma, 'Noto Sans Arabic', 'Geeza Pro', sans-serif";
           c.fillText('رقم البطاقة الوطنية', logicW - 44, 195);
           c.fillStyle = '#0f172a';
           c.font = 'bold 30px monospace';
           c.fillText('1990 1234 5678', logicW - 44, 232);
 
           c.fillStyle = '#64748b';
-          c.font = "600 18px 'IBM Plex Sans Arabic', Tahoma, sans-serif";
+          c.font = "600 18px Tahoma, 'Noto Sans Arabic', 'Geeza Pro', sans-serif";
           c.fillText('الاسم الكامل', logicW - 44, 285);
           c.fillStyle = '#0f172a';
-          c.font = "700 28px 'IBM Plex Sans Arabic', Tahoma, sans-serif";
+          c.font = "700 28px Tahoma, 'Noto Sans Arabic', 'Geeza Pro', sans-serif";
           c.fillText('أحمد محمد علي (تجريبي)', logicW - 44, 326);
 
           c.fillStyle = '#64748b';
-          c.font = "600 18px 'IBM Plex Sans Arabic', Tahoma, sans-serif";
+          c.font = "600 18px Tahoma, 'Noto Sans Arabic', 'Geeza Pro', sans-serif";
           c.fillText('الجنس / تاريخ الولادة', logicW - 44, 382);
           c.fillStyle = '#0f172a';
-          c.font = "700 24px 'IBM Plex Sans Arabic', Tahoma, sans-serif";
+          c.font = "700 24px Tahoma, 'Noto Sans Arabic', 'Geeza Pro', sans-serif";
           c.fillText('ذكر   •   1990 / 01 / 01', logicW - 44, 420);
 
           // Chip rectangle
@@ -1361,10 +1689,10 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
           c.strokeRect(46, 470, 92, 66);
 
           c.fillStyle = '#0f766e';
-          c.font = "700 22px 'IBM Plex Sans Arabic', Tahoma, sans-serif";
+          c.font = "700 22px Tahoma, 'Noto Sans Arabic', 'Geeza Pro', sans-serif";
           c.fillText('نموذج للمعاينة فقط — ليس وثيقة رسمية', logicW - 44, 520);
         } else {
-          c.font = "700 28px 'IBM Plex Sans Arabic', Tahoma, sans-serif";
+          c.font = "700 28px Tahoma, 'Noto Sans Arabic', 'Geeza Pro', sans-serif";
           c.fillText('الوجه الخلفي — بيانات الإصدار (نموذج تجريبي)', logicW - 40, 96);
 
           const fields = [
@@ -1376,10 +1704,10 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
           let y = 165;
           fields.forEach(([lbl, val]) => {
             c.fillStyle = '#64748b';
-            c.font = "600 18px 'IBM Plex Sans Arabic', Tahoma, sans-serif";
+            c.font = "600 18px Tahoma, 'Noto Sans Arabic', 'Geeza Pro', sans-serif";
             c.fillText(lbl, logicW - 44, y);
             c.fillStyle = '#0f172a';
-            c.font = "700 24px 'IBM Plex Sans Arabic', Tahoma, sans-serif";
+            c.font = "700 24px Tahoma, 'Noto Sans Arabic', 'Geeza Pro', sans-serif";
             c.fillText(val, logicW - 44, y + 34);
             y += 76;
           });
@@ -1446,9 +1774,9 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
         c.textAlign = 'right';
         c.fillStyle = '#78350f';
         if (side === 'resFront') {
-          c.font = "700 30px 'IBM Plex Sans Arabic', Tahoma, sans-serif";
+          c.font = "700 30px Tahoma, 'Noto Sans Arabic', 'Geeza Pro', sans-serif";
           c.fillText('جمهورية العراق — بطاقة السكن (نموذج تجريبي)', logicW - 42, 92);
-          c.font = "600 18px 'IBM Plex Sans Arabic', Tahoma, sans-serif";
+          c.font = "600 18px Tahoma, 'Noto Sans Arabic', 'Geeza Pro', sans-serif";
           c.fillStyle = '#b45309';
           c.fillText('مكتب المعلومات • RESIDENCE CARD SAMPLE', logicW - 42, 126);
 
@@ -1461,10 +1789,10 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
           let y = 190;
           rows.forEach(([l, v]) => {
             c.fillStyle = '#78716c';
-            c.font = "600 18px 'IBM Plex Sans Arabic', Tahoma, sans-serif";
+            c.font = "600 18px Tahoma, 'Noto Sans Arabic', 'Geeza Pro', sans-serif";
             c.fillText(l, logicW - 44, y);
             c.fillStyle = '#1c1917';
-            c.font = "700 26px 'IBM Plex Sans Arabic', Tahoma, sans-serif";
+            c.font = "700 26px Tahoma, 'Noto Sans Arabic', 'Geeza Pro', sans-serif";
             c.fillText(v, logicW - 44, y + 36);
             y += 88;
           });
@@ -1477,12 +1805,12 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
           c.stroke();
           c.textAlign = 'center';
           c.fillStyle = 'rgba(180, 83, 9, 0.65)';
-          c.font = "700 20px 'IBM Plex Sans Arabic', Tahoma, sans-serif";
+          c.font = "700 20px Tahoma, 'Noto Sans Arabic', 'Geeza Pro', sans-serif";
           c.fillText('ختم تجريبي', 165, 326);
-          c.font = "600 16px 'IBM Plex Sans Arabic', Tahoma, sans-serif";
+          c.font = "600 16px Tahoma, 'Noto Sans Arabic', 'Geeza Pro', sans-serif";
           c.fillText('للمعاينة فقط', 165, 354);
         } else {
-          c.font = "700 28px 'IBM Plex Sans Arabic', Tahoma, sans-serif";
+          c.font = "700 28px Tahoma, 'Noto Sans Arabic', 'Geeza Pro', sans-serif";
           c.fillText('بطاقة السكن — الوجه الخلفي (نموذج تجريبي)', logicW - 42, 92);
           const rows = [
             ['أسماء أفراد الأسرة', 'نموذج تجريبي للعرض فقط'],
@@ -1492,15 +1820,15 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
           let y = 185;
           rows.forEach(([l, v]) => {
             c.fillStyle = '#78716c';
-            c.font = "600 18px 'IBM Plex Sans Arabic', Tahoma, sans-serif";
+            c.font = "600 18px Tahoma, 'Noto Sans Arabic', 'Geeza Pro', sans-serif";
             c.fillText(l, logicW - 44, y);
             c.fillStyle = '#1c1917';
-            c.font = "700 26px 'IBM Plex Sans Arabic', Tahoma, sans-serif";
+            c.font = "700 26px Tahoma, 'Noto Sans Arabic', 'Geeza Pro', sans-serif";
             c.fillText(v, logicW - 44, y + 38);
             y += 105;
           });
           c.fillStyle = '#92400e';
-          c.font = "700 20px 'IBM Plex Sans Arabic', Tahoma, sans-serif";
+          c.font = "700 20px Tahoma, 'Noto Sans Arabic', 'Geeza Pro', sans-serif";
           c.fillText('هذه البطاقة للعرض التجريبي وليست وثيقة رسمية', logicW - 44, 540);
         }
 
@@ -1703,6 +2031,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
 
       // Draw a single card image with rotation, high-quality scaling, filter & sharpening (60 FPS cached!)
       function drawCardSlot(img, rotDeg, x, y, w, h, labelText) {
+        labelText = window.__t(labelText);
         // White backing
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(x, y, w, h);
@@ -1718,11 +2047,11 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
           ctx.fillStyle = '#64748b';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.font = "700 56px 'IBM Plex Sans Arabic', Tahoma, sans-serif";
+          ctx.font = "700 56px Tahoma, 'Noto Sans Arabic', 'Geeza Pro', sans-serif";
           ctx.fillText(labelText, x + w / 2, y + h / 2 - 28);
-          ctx.font = "500 40px 'IBM Plex Sans Arabic', Tahoma, sans-serif";
+          ctx.font = "500 40px Tahoma, 'Noto Sans Arabic', 'Geeza Pro', sans-serif";
           ctx.fillStyle = '#94a3b8';
-          ctx.fillText('ارفع الصورة من لوحة التحكم', x + w / 2, y + h / 2 + 48);
+          ctx.fillText(window.__t('ارفع الصورة من لوحة التحكم'), x + w / 2, y + h / 2 + 48);
           ctx.restore();
           return;
         }
@@ -1787,7 +2116,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           const wmFontSize = Math.max(36, Math.round(w * 0.042));
-          ctx.font = `700 ${wmFontSize}px 'IBM Plex Sans Arabic', Tahoma, sans-serif`;
+          ctx.font = `700 ${wmFontSize}px Tahoma, 'Noto Sans Arabic', 'Geeza Pro', sans-serif`;
 
           const txt = state.watermarkText.trim();
           const stepY = Math.max(108, Math.round(h * 0.25));
@@ -1803,7 +2132,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
           ctx.fillStyle = '#334155';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'top';
-          ctx.font = "700 44px 'IBM Plex Sans Arabic', Tahoma, sans-serif";
+          ctx.font = "700 44px Tahoma, 'Noto Sans Arabic', 'Geeza Pro', sans-serif";
           ctx.fillText(labelText, x + w / 2, y + h + 20);
           ctx.restore();
         }
@@ -1888,8 +2217,8 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
         // Live millimeter size tag above selected card
         const wMm = ((b.w / A4_W) * 210).toFixed(1);
         const hMm = ((b.h / A4_H) * 297).toFixed(1);
-        const tagText = `${wMm} × ${hMm} مم`;
-        ectx.font = "700 38px 'IBM Plex Sans Arabic', Tahoma, sans-serif";
+        const tagText = window.__t(`${wMm} × ${hMm} مم`);
+        ectx.font = "700 38px Tahoma, 'Noto Sans Arabic', 'Geeza Pro', sans-serif";
         const tw = ectx.measureText(tagText).width + 36;
         const th = 52;
         const tx = Math.max(20, Math.min(A4_W - tw - 20, b.x + (b.w - tw) / 2));
@@ -2101,8 +2430,11 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
 
       // Load image file safely client-side
       function handleFile(file, side) {
-        if (!file || !file.type.startsWith('image/')) {
-          showToast('الرجاء اختيار ملف صورة صحيح (JPG أو PNG)', 'error');
+        const fname = (file && file.name) || '';
+        const isHeic = !!file && (/\.(heic|heif)$/i.test(fname) || /image\/hei[cf]/i.test(file.type || ''));
+        const isPdf = !!file && (/\.pdf$/i.test(fname) || file.type === 'application/pdf');
+        if (!file || (!file.type.startsWith('image/') && !isHeic)) {
+          showToast(isPdf ? 'ملفات PDF غير مدعومة هنا — صوّر البطاقة أو احفظها كصورة JPG/PNG' : 'الرجاء اختيار ملف صورة صحيح (JPG أو PNG)', 'error');
           return;
         }
         const reader = new FileReader();
@@ -2130,14 +2462,23 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
             openCropModal(side, true);
           };
           img.onerror = function () {
-            showToast('تعذر قراءة الصورة، جرّب صورة أخرى', 'error');
+            showToast(isHeic ? 'متصفحك لا يقرأ صيغة HEIC — حوّلها إلى JPG (إعدادات الكاميرا ← التنسيقات ← الأكثر توافقاً) أو جرّب Safari' : 'تعذر قراءة الصورة، جرّب صورة أخرى', 'error');
           };
-          img.src = ev.target.result;
+          let srcData = ev.target.result;
+          if (isHeic && !file.type) srcData = srcData.replace(/^data:[^;,]*/, 'data:image/heic');
+          img.src = srcData;
         };
         reader.readAsDataURL(file);
       }
 
       function setupDropzone(zoneEl, inputEl, side) {
+        const zoneLabels = { front: 'رفع الوجه الأمامي للبطاقة الوطنية', back: 'رفع الوجه الخلفي للبطاقة الوطنية', resFront: 'رفع الوجه الأمامي لبطاقة السكن', resBack: 'رفع الوجه الخلفي لبطاقة السكن' };
+        zoneEl.setAttribute('role', 'button');
+        zoneEl.setAttribute('tabindex', '0');
+        zoneEl.setAttribute('aria-label', zoneLabels[side] || 'رفع صورة البطاقة');
+        zoneEl.addEventListener('keydown', (e) => {
+          if (e.target === zoneEl && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); inputEl.click(); }
+        });
         zoneEl.addEventListener('click', () => inputEl.click());
         inputEl.addEventListener('change', (e) => {
           if (e.target.files && e.target.files[0]) {
@@ -2226,7 +2567,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
         return `
           <div class="space-y-2">
             <div id="${id}Drop" class="relative rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 hover:border-teal-600 hover:bg-teal-50/40 transition p-4 text-center cursor-pointer min-h-[142px] flex flex-col items-center justify-center gap-2">
-              <input id="${id}Input" type="file" accept=".jpg,.jpeg,.png,.webp" class="hidden" />
+              <input id="${id}Input" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.heic,.heif" class="hidden" />
               <div id="${id}Empty" class="flex flex-col items-center gap-1.5">
                 <div class="w-10 h-10 rounded-full bg-teal-100 text-teal-700 flex items-center justify-center"><i data-lucide="image-plus" class="w-5 h-5"></i></div>
                 <p class="text-sm font-bold text-slate-800">${label}</p>
@@ -2689,12 +3030,16 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
         renderA4();
         if (!silent) showToast('تم حذف الصور من الذاكرة تلقائياً', 'success');
       }
-      function scheduleWipe() {
-        setTimeout(() => wipeAll(false), 1500);
+      let postWipeTimer = null;
+      // يمسح الصور بعد التصدير بمهلة كافية، وأي تفاعل جديد يلغي المسح
+      function scheduleWipe(ms) {
+        clearTimeout(postWipeTimer);
+        postWipeTimer = setTimeout(() => wipeAll(false), ms || 60000);
       }
       window.addEventListener('pagehide', () => wipeAll(true));
       let idleTimer = null;
       function resetIdle() {
+        clearTimeout(postWipeTimer);
         clearTimeout(idleTimer);
         idleTimer = setTimeout(() => wipeAll(false), 5 * 60 * 1000);
       }
@@ -2711,7 +3056,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
-          showToast('تم تحميل صورة ورقة A4 بنجاح', 'success');
+          showToast('تم تحميل الصورة — ستُحذف الصور من الذاكرة بعد دقيقة من عدم التفاعل', 'success');
           scheduleWipe();
         } catch (err) {
           showToast('حدث خطأ أثناء تحميل الصورة', 'error');
@@ -2721,7 +3066,20 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
       // Export lossless high-res PDF (A4 300 DPI)
       downloadPdfBtn.addEventListener('click', () => {
         try {
-          const imgData = canvas.toDataURL('image/png', 1.0);
+          const useJpeg = (document.getElementById('pdfQuality') || {}).value !== 'png';
+          let imgData;
+          if (useJpeg) {
+            // JPEG لا يدعم الشفافية، فنرسم على خلفية بيضاء أولاً
+            const flat = document.createElement('canvas');
+            flat.width = canvas.width; flat.height = canvas.height;
+            const fctx = flat.getContext('2d');
+            fctx.fillStyle = '#ffffff';
+            fctx.fillRect(0, 0, flat.width, flat.height);
+            fctx.drawImage(canvas, 0, 0);
+            imgData = flat.toDataURL('image/jpeg', 0.92);
+          } else {
+            imgData = canvas.toDataURL('image/png', 1.0);
+          }
           if (window.jspdf && window.jspdf.jsPDF) {
             const pdf = new window.jspdf.jsPDF({
               orientation: 'portrait',
@@ -2729,12 +3087,12 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
               format: 'a4',
               compress: true
             });
-            pdf.addImage(imgData, 'PNG', 0, 0, 210, 297, undefined, 'FAST');
+            pdf.addImage(imgData, useJpeg ? 'JPEG' : 'PNG', 0, 0, 210, 297, undefined, 'FAST');
             pdf.save('national-id-a4-hd.pdf');
-            showToast('تم تحميل ملف PDF بدقة طباعة عالية (300 DPI)', 'success');
+            showToast('تم تحميل ملف PDF (300 DPI) — ستُحذف الصور من الذاكرة بعد دقيقة من عدم التفاعل', 'success');
             scheduleWipe();
           } else {
-            // Fallback to PNG if CDN script couldn't load
+            // Fallback to PNG if the embedded PDF library failed to initialise
             downloadPngBtn.click();
             showToast('تم الحفظ كصورة PNG لعدم توفر مكتبة PDF حالياً');
           }
@@ -2744,9 +3102,23 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
       });
 
       // Print directly
+      // المسح لا يبدأ إلا بعد انتهاء الطباعة حتى لا تخرج ورقة فارغة
+      window.addEventListener('beforeprint', () => {
+        clearTimeout(postWipeTimer);
+        clearTimeout(idleTimer);
+        idleTimer = setTimeout(() => wipeAll(false), 10 * 60 * 1000);
+      });
+      window.addEventListener('afterprint', () => { resetIdle(); scheduleWipe(90000); });
       printBtn.addEventListener('click', () => {
         window.print();
-        scheduleWipe();
+      });
+      // إغلاق نافذة القص بزر Escape
+      document.addEventListener('keydown', (e) => {
+        const m = document.getElementById('cropModal');
+        if (e.key === 'Escape' && m && !m.classList.contains('hidden')) {
+          const c = document.getElementById('cropCancelBtn');
+          if (c) c.click();
+        }
       });
 
       // Initial render with sample cards loaded automatically? No, start clean with empty slots or auto-load sample so preview looks rich immediately!
@@ -3949,6 +4321,7 @@ function detectQuadFromPixels(px, tw, th, pct) {
         });
       }
 
+      window.addEventListener('nuskhati-lang', () => { try { renderA4(); } catch (e) {} });
       window.addEventListener('load', init);
     })();
   </script>
